@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shruti R Potdar — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --bg:#0B0F17;
+    --line:rgba(255,255,255,0.055);
+    --line-strong:rgba(255,255,255,0.11);
+    --text:#E8ECF2;
+    --text-muted:#8B96A8;
+    --text-faint:#5C6779;
+    --amber:#F2994A;
+    --cyan:#4FD1C5;
+    --green:#6EE7B7;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --maxw:1080px;
+    --grid:56px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background-color:var(--bg);
+    background-image:
+      repeating-linear-gradient(to right, var(--line) 0, var(--line) 1px, transparent 1px, transparent var(--grid)),
+      repeating-linear-gradient(to bottom, var(--line) 0, var(--line) 1px, transparent 1px, transparent var(--grid));
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; background:none; }
+  ::selection{ background:var(--amber); color:#0B0F17; }
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  .scramble{ cursor:default; }
+  .scramble .sc-char{ display:inline-block; }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,23,0.82); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .nav__row{
+    max-width:var(--maxw); margin:0 auto; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav__mark{
+    font-family:var(--mono); font-weight:500; letter-spacing:0.04em;
+    font-size:13.5px; display:flex; align-items:center; gap:8px;
+  }
+  .nav__mark .dot{ width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .nav__links{ display:flex; gap:30px; align-items:center; }
+  .nav__links a{ font-size:13.5px; color:var(--text-muted); transition:color .15s ease; }
+  .nav__links a:hover{ color:var(--text); }
+  .nav__cta{ font-family:var(--mono); color:var(--amber) !important; }
+  @media (max-width:760px){ .nav__links a:not(.nav__cta){ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:80px 0 0; }
+  .hero__grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:0; }
+  @media (max-width:840px){ .hero__grid{ grid-template-columns:1fr; } }
+
+  .hero__col-l{ padding-bottom:56px; }
+  .hero__col-r{
+    border-left:1px solid var(--line-strong); padding:4px 0 56px 48px; margin-left:48px;
+  }
+  @media (max-width:840px){
+    .hero__col-r{ border-left:none; border-top:1px solid var(--line-strong); padding:32px 0 0; margin:32px 0 0; }
+  }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--mono); font-size:12px; letter-spacing:0.04em;
+    color:var(--green); margin-bottom:28px;
+  }
+  .badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--green); animation:pulse 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion:reduce){ .badge .dot{ animation:none; } }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+
+  .hero__name{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(38px,6vw,60px); line-height:1.02; margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .hero__role{ font-family:var(--mono); color:var(--amber); font-size:14.5px; margin:0 0 26px; }
+  .hero__summary{ color:var(--text-muted); font-size:16.5px; max-width:480px; margin:0; }
+
+  .hero__contact{ display:flex; flex-direction:column; gap:13px; margin-top:34px; }
+  .hero__contact a, .hero__contact .item{
+    font-size:13.5px; color:var(--text-muted); display:inline-flex; align-items:center; gap:9px; width:fit-content;
+  }
+  .hero__contact a:hover{ color:var(--cyan); }
+  .hero__contact svg{ width:14px; height:14px; opacity:.7; flex-shrink:0; }
+  .hero__contact .qual{ color:var(--text-faint); font-size:12px; }
+
+  .ledger__label{ font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.08em; margin-bottom:24px; }
+  .ledger__row{ padding:18px 0; border-bottom:1px solid var(--line-strong); }
+  .ledger__row:first-of-type{ padding-top:0; }
+  .ledger__num{ font-family:var(--mono); font-weight:600; font-size:30px; color:var(--text); line-height:1; }
+  .ledger__num.accent{ color:var(--amber); }
+  .ledger__label-sm{ font-size:12.5px; color:var(--text-muted); margin-top:7px; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong);
+    overflow:hidden; padding:16px 0; white-space:nowrap;
+  }
+  .marquee__track{ display:inline-flex; animation:scroll-left 26s linear infinite; }
+  @media (prefers-reduced-motion:reduce){ .marquee__track{ animation:none; } }
+  .marquee__seq{ display:inline-flex; align-items:center; }
+  .marquee span.word{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.05em; color:var(--text-muted); padding:0 18px;
+  }
+  .marquee span.dot{ color:var(--amber); }
+  @keyframes scroll-left{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:96px 0; }
+  .section__head{ margin-bottom:48px; max-width:600px; }
+  .section__eyebrow{ font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.08em; margin:0 0 12px; }
+  .section__title{ font-family:var(--display); font-weight:600; font-size:clamp(26px,3vw,32px); margin:0 0 12px; }
+  .section__desc{ color:var(--text-muted); font-size:15.5px; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .role{
+    position:relative; padding-left:30px; border-left:1px solid var(--line-strong);
+    padding-bottom:56px;
+  }
+  .role:last-child{ padding-bottom:0; }
+  .role::before{
+    content:''; position:absolute; left:-5px; top:3px; width:9px; height:9px;
+    border-radius:50%; background:var(--bg); border:1.5px solid var(--cyan);
+  }
+  .role__top{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:4px; }
+  .role__title{ font-family:var(--display); font-weight:600; font-size:19px; margin:0; }
+  .role__company{ color:var(--text-muted); font-size:14px; margin:2px 0 0; }
+  .role__dates{ font-family:var(--mono); font-size:12px; color:var(--text-faint); white-space:nowrap; padding-top:3px; }
+  .role__context{ font-size:14.5px; color:var(--text-muted); margin:14px 0 18px; max-width:560px; }
+
+  .role__list{ margin:0; padding:0; list-style:none; }
+  .role__list li{
+    position:relative; padding-left:18px; margin-bottom:13px; font-size:15px; color:var(--text);
+  }
+  .role__list li::before{ content:'—'; position:absolute; left:0; top:0; color:var(--amber); }
+  .role__list li:last-child{ margin-bottom:0; }
+
+  /* ---------- LEADERSHIP ---------- */
+  .lead-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:56px; border-top:1px solid var(--line-strong); }
+  @media (max-width:760px){ .lead-grid{ grid-template-columns:1fr; } }
+  .lead-card{ padding:26px 0; }
+  .lead-card:first-child{ padding-right:36px; border-right:1px solid var(--line-strong); }
+  .lead-card:last-child{ padding-left:36px; }
+  @media (max-width:760px){
+    .lead-card:first-child{ border-right:none; border-bottom:1px solid var(--line-strong); padding:26px 0; }
+    .lead-card:last-child{ padding:26px 0; }
+  }
+  .lead-card__tag{ font-family:var(--mono); font-size:11px; color:var(--cyan); letter-spacing:0.05em; margin-bottom:10px; display:block; }
+  .lead-card p{ margin:0; font-size:14.5px; color:var(--text-muted); }
+
+  /* ---------- SKILLS ---------- */
+  .skill-row{ padding:18px 0; border-bottom:1px solid var(--line-strong); display:grid; grid-template-columns:200px 1fr; gap:24px; }
+  .skill-row:first-child{ border-top:1px solid var(--line-strong); }
+  @media (max-width:600px){ .skill-row{ grid-template-columns:1fr; gap:8px; } }
+  .skill-row__label{ font-family:var(--mono); font-size:12px; color:var(--text-faint); letter-spacing:0.05em; }
+  .skill-row__items{ font-size:14.5px; color:var(--text-muted); }
+  .skill-row__items b{ color:var(--text); font-weight:500; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj{ padding:40px 0; border-bottom:1px solid var(--line-strong); }
+  .proj:first-of-type{ border-top:1px solid var(--line-strong); }
+  .proj__top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:18px; }
+  .proj__title{ font-family:var(--display); font-weight:600; font-size:21px; margin:0; }
+  .proj__tag{ font-family:var(--mono); font-size:11.5px; color:var(--amber); letter-spacing:0.04em; }
+  .proj__note{ font-size:12px; color:var(--text-faint); margin:-12px 0 16px; }
+
+  .whw{ margin:0 0 18px; max-width:640px; }
+  .whw__row{ display:flex; gap:16px; margin-bottom:12px; }
+  .whw__row dt{ font-family:var(--mono); font-size:11px; color:var(--cyan); letter-spacing:0.05em; flex-shrink:0; width:62px; padding-top:2px; }
+  .whw__row dd{ margin:0; font-size:14.5px; color:var(--text-muted); line-height:1.6; }
+
+  .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .stack span{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-muted);
+    border:1px solid var(--line-strong); padding:4px 10px;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{ text-align:center; border-top:1px solid var(--line-strong); }
+  .contact__title{ font-family:var(--display); font-weight:600; font-size:clamp(28px,3.6vw,40px); margin:0 0 16px; }
+  .contact__desc{ color:var(--text-muted); max-width:460px; margin:0 auto 32px; }
+  .contact__actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn{ font-family:var(--mono); font-size:13.5px; padding:13px 24px; }
+  .btn--primary{ background:var(--amber); color:#1A0F06; }
+  .btn--primary:hover{ background:#ffb066; }
+  .btn--ghost{ border:1px solid var(--line-strong); color:var(--text-muted); }
+  .btn--ghost:hover{ color:var(--text); border-color:var(--text-muted); }
+
+  footer{ border-top:1px solid var(--line-strong); padding:26px 0 44px; }
+  .footer__row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-size:12px; color:var(--text-faint); font-family:var(--mono);
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__row">
+    <div class="nav__mark"><span class="dot"></span> S.R.POTDAR</div>
+    <div class="nav__links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="mailto:shrutipotdar99@gmail.com" class="nav__cta">Email me</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__col-l">
+      <div class="badge"><span class="dot"></span> OPEN TO RELOCATION</div>
+      <h1 class="hero__name scramble" data-scramble>Shruti R Potdar</h1>
+      <p class="hero__role">Software Engineer — Backend &amp; Distributed Systems</p>
+      <p class="hero__summary">
+        I build and operate backend systems for enterprise warehouse software used by some of the
+        largest grocery, big-box, and global retail brands in North America cutting latency,
+        scaling throughput, and keeping high-volume order pipelines reliable under real retail load.
+      </p>
+
+      <div class="hero__contact">
+        <a href="mailto:shrutipotdar99@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          shrutipotdar99@gmail.com
+        </a>
+        <a href="tel:+13025266668">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.97.36 1.93.7 2.85a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.92.34 1.88.57 2.85.7A2 2 0 0 1 22 16.92z"/></svg>
+          +1 (302) 526-6668
+        </a>
+        <a href="https://linkedin.com/in/shruti-r-potdar/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/shruti-r-potdar
+        </a>
+        <span class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          New York, NY
+        </span>
+        <span class="item">U.S. Citizen</span>
+      </div>
+    </div>
+
+    <div class="hero__col-r">
+      <p class="ledger__label">// TRACK RECORD</p>
+      <div class="ledger__row">
+        <div class="ledger__num" data-count="250" data-suffix="K+">0</div>
+        <div class="ledger__label-sm">order requests/day handled</div>
+      </div>
+      <div class="ledger__row">
+        <div class="ledger__num accent" data-count="36" data-suffix="%">0</div>
+        <div class="ledger__label-sm">API latency cut (180ms→115ms)</div>
+      </div>
+      <div class="ledger__row">
+        <div class="ledger__num" data-count="16" data-suffix="+">0</div>
+        <div class="ledger__label-sm">production releases shipped</div>
+      </div>
+      <div class="ledger__row" style="border-bottom:none;">
+        <div class="ledger__num accent" data-count="5" data-suffix="">0</div>
+        <div class="ledger__label-sm">go-lives delivered for a top-5 grocery retailer</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="section__eyebrow">// EXPERIENCE</p>
+      <h2 class="section__title scramble" data-scramble>Backend systems for retail at scale</h2>
+      <p class="section__desc">
+        Five years building and owning production services on Manhattan Associates' warehouse
+        management platform the software layer that some of the largest grocery, big-box,
+        and global retail chains in North America run their fulfillment operations on.
+      </p>
+    </div>
+
+    <article class="role">
+      <div class="role__top">
+        <div>
+          <h3 class="role__title scramble" data-scramble>Senior Technology Consultant</h3>
+          <p class="role__company">Manhattan Associates Inc · USA</p>
+        </div>
+        <span class="role__dates">JUL 2025 — PRESENT</span>
+      </div>
+      <p class="role__context">
+        Owns production warehouse services on a platform deployed across enterprise retail
+        customers including one of North America's largest grocery retail chains.
+      </p>
+      <ul class="role__list">
+        <li>Led <strong>5 production go-lives</strong> for one of North America's largest grocery retail chains owning cutover planning, release validation, and post-launch hypercare across distributed warehouse services.</li>
+        <li>Cut API response latency <strong>36% (180ms → 115ms)</strong> on high-traffic warehouse order-processing services by redesigning service-to-service communication: swapping expensive synchronous cross-service HTTP calls for lower-latency internal calls and adding response caching.</li>
+        <li>Sped up critical warehouse query execution from <strong>8+ seconds to under 5 seconds (42% faster)</strong> by auditing slow query logs and redesigning indexes and query patterns directly unblocking time-sensitive lookups during order fulfillment.</li>
+        <li>Cut over-fetching for downstream warehouse applications by <strong>30%</strong> by designing GraphQL APIs backed by PostgreSQL.</li>
+        <li>Monitors CPU, memory, and service throughput across warehouse systems during peak retail volume events, using Prometheus, Grafana, and CloudWatch to catch regressions before they reach the warehouse floor.</li>
+      </ul>
+    </article>
+
+    <article class="role">
+      <div class="role__top">
+        <div>
+          <h3 class="role__title scramble" data-scramble>Software Engineer</h3>
+          <p class="role__company">Manhattan Associates · India</p>
+        </div>
+        <span class="role__dates">MAR 2021 — MAR 2025</span>
+      </div>
+      <p class="role__context">
+        Built and scaled the backend powering order fulfillment and planning for the same
+        enterprise retail client base.
+      </p>
+      <ul class="role__list">
+        <li>Eliminated production bottlenecks in fulfillment workflows processing <strong>100K+ order requests</strong> by redesigning synchronous services into Kafka-driven asynchronous event pipelines across <strong>6 distributed microservices</strong>.</li>
+        <li>Cut warehouse order-planning effort <strong>80% (20 min → 4 min per 10,000 orders)</strong> by leading end-to-end delivery of a cloud-native planning capability spanning 4 backend microservices.</li>
+        <li>Cut mean time to debug production failures <strong>40% (30 min → under 20 min)</strong> by integrating Resilience4j circuit breakers with state-change events piped into Kibana and correlated in Grafana.</li>
+        <li>Cut failed asynchronous event processing <strong>48%</strong> by implementing retry queues, dead-letter handling, and failure-recovery workflows across Kafka/RabbitMQ order-processing pipelines hardening fulfillment against data loss during peak load.</li>
+        <li>Built an internal documentation platform (REST APIs + AngularJS) that centralized service knowledge and was adopted by <strong>3+ engineering teams</strong>.</li>
+      </ul>
+    </article>
+
+    <div class="lead-grid">
+      <div class="lead-card">
+        <span class="lead-card__tag">MENTORSHIP</span>
+        <p>Ran weekend technical sessions for 12 engineers in Manhattan Associates' 2021 batch, covering backend fundamentals and interview readiness.</p>
+      </div>
+      <div class="lead-card">
+        <span class="lead-card__tag">INNOVATION</span>
+        <p>Led a team in Manhattan Associates' internal SharkTank event, designing an automation solution that cut recurring manual effort by ~55%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="section__eyebrow">// STACK</p>
+      <h2 class="section__title scramble" data-scramble>Tools of the trade</h2>
+    </div>
+
+    <div class="skill-row">
+      <p class="skill-row__label">LANGUAGES</p>
+      <p class="skill-row__items"><b>Java</b> · <b>Python</b> · <b>SQL</b> · <b>AngularJS</b></p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-row__label">BACKEND &amp; DISTRIBUTED</p>
+      <p class="skill-row__items"><b>Spring Boot</b> · <b>Microservices</b> · <b>REST APIs</b> · <b>GraphQL</b> · <b>Apache Kafka</b> · <b>RabbitMQ</b> · <b>Event-Driven Architecture</b> · <b>Resilience4j</b></p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-row__label">CLOUD &amp; INFRA</p>
+      <p class="skill-row__items"><b>AWS</b> (EC2, S3, IAM, RDS, Lambda, CloudWatch) · <b>Docker</b> · <b>Kubernetes</b> · <b>GCP</b></p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-row__label">DATABASES</p>
+      <p class="skill-row__items"><b>PostgreSQL</b> · <b>MySQL</b> · <b>MongoDB</b> · <b>Redis</b></p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-row__label">CI/CD &amp; OBSERVABILITY</p>
+      <p class="skill-row__items"><b>Jenkins</b> · <b>GitHub Actions</b> · <b>Grafana</b> · <b>Kibana</b> · <b>Prometheus</b></p>
+    </div>
+    <div class="skill-row">
+      <p class="skill-row__label">TESTING &amp; TOOLS</p>
+      <p class="skill-row__items"><b>JUnit</b> · <b>Mockito</b> · <b>Git</b> · <b>Postman</b> · <b>Jira</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="section__eyebrow">// PROJECTS</p>
+      <h2 class="section__title scramble" data-scramble>Selected work</h2>
+      <p class="section__desc">Three projects spanning applied AI, supply chain, and cloud security.</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj__top">
+        <h3 class="proj__title scramble" data-scramble>Inbox-to-Timesheet</h3>
+        <span class="proj__tag">PRODUCTIVITY · APPLIED AI</span>
+      </div>
+      <dl class="whw">
+        <div class="whw__row"><dt>WHY</dt><dd>Weekly time logging across scattered tickets and chat threads was slow, manual, and easy to get wrong quietly eating real engineering hours every week.</dd></div>
+        <div class="whw__row"><dt>HOW</dt><dd>An agent reads team chat history and open ticket activity, retrieves the context relevant to each ticket, and reasons over that evidence to infer how much time was likely spent on each piece of work.</dd></div>
+        <div class="whw__row"><dt>WHAT</dt><dd>Drafts and submits a complete weekly timesheet automatically cutting manual time-entry effort by an estimated 55%. The idea later became the basis for a team-wide automation pitch at Manhattan Associates' internal SharkTank.</dd></div>
+      </dl>
+      <div class="stack"><span>Python</span><span>LLM APIs</span><span>Slack API</span><span>Jira API</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj__top">
+        <h3 class="proj__title scramble" data-scramble>MAKI — Supply Chain Exception Resolution</h3>
+        <span class="proj__tag">SUPPLY CHAIN · RETRIEVAL-BASED AI</span>
+      </div>
+      <p class="proj__note">In development at Manhattan Associates</p>
+      <dl class="whw">
+        <div class="whw__row"><dt>WHY</dt><dd>When an order or shipment throws an exception on the warehouse floor, someone has to dig through history to figure out what happened and what to do next slow, repetitive, and inconsistent across people.</dd></div>
+        <div class="whw__row"><dt>HOW</dt><dd>A distributed backend ingests exception events in real time, then runs retrieval-based workflows over historical operational data to classify the root cause and recommend a resolution.</dd></div>
+        <div class="whw__row"><dt>WHAT</dt><dd>Correctly auto-classified 8 of 10 manually-handled exception types in testing, cutting the manual investigation work warehouse teams previously did by hand.</dd></div>
+      </dl>
+      <div class="stack"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>PostgreSQL</span><span>REST APIs</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="proj__top">
+        <h3 class="proj__title scramble" data-scramble>AWS Access Hardening</h3>
+        <span class="proj__tag">CLOUD · SECURITY</span>
+      </div>
+      <dl class="whw">
+        <div class="whw__row"><dt>WHY</dt><dd>Over-permissioned IAM roles and unreviewed S3 access policies are a quiet, common risk in cloud-native systems small misconfigurations can let one compromised service reach far more than it should.</dd></div>
+        <div class="whw__row"><dt>HOW</dt><dd>Audited IAM roles and S3 bucket policies down to least-privilege, and wired up CloudWatch alerting to flag unusual access patterns early.</dd></div>
+        <div class="whw__row"><dt>WHAT</dt><dd>Shrinks the access "blast radius" of core services and adds visibility into anomalous access attempts before they become incidents.</dd></div>
+      </dl>
+      <div class="stack"><span>AWS IAM</span><span>AWS S3</span><span>CloudWatch</span><span>AWS Lambda</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 class="contact__title scramble" data-scramble>Let's connect</h2>
+    <p class="contact__desc">Open to backend and distributed-systems roles. New York, NY </p>
+    <div class="contact__actions">
+      <a class="btn btn--primary" href="mailto:shrutipotdar99@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://linkedin.com/in/shruti-r-potdar/" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer__row">
+    <span>SHRUTI R POTDAR // BACKEND ENGINEER</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- counters ----
+  document.querySelectorAll('.ledger__num').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduceMotion){ el.textContent = target + suffix; return; }
+    var start = null, duration = 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  // ---- scramble-on-hover headings ----
+  if (!reduceMotion){
+    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';
+    document.querySelectorAll('[data-scramble]').forEach(function(el){
+      var original = el.textContent;
+      var running = false;
+      el.addEventListener('mouseenter', function(){
+        if (running) return;
+        running = true;
+        var frame = 0;
+        var totalFrames = 14;
+        var interval = setInterval(function(){
+          frame++;
+          var revealCount = Math.floor((frame / totalFrames) * original.length);
+          var out = '';
+          for (var i = 0; i < original.length; i++){
+            if (original[i] === ' '){ out += ' '; continue; }
+            if (i < revealCount){ out += original[i]; }
+            else { out += chars[Math.floor(Math.random() * chars.length)]; }
+          }
+          el.textContent = out;
+          if (frame >= totalFrames){
+            clearInterval(interval);
+            el.textContent = original;
+            running = false;
+          }
+        }, 28);
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
